@@ -1,6 +1,6 @@
 // src/features/cars/CarList.jsx
 import React from 'react';
-import { useGetCarsQuery } from '../api/apiSlice'; // Импортируем наш хук
+import { useAddCarMutation, useGetCarsQuery } from '../api/apiSlice'; // Импортируем наш хук
 
 function CarList() {
   // Используем хук для получения данных
@@ -11,6 +11,8 @@ function CarList() {
     isError,        // Статус ошибки
     error,          // Объект ошибки
   } = useGetCarsQuery(); // Можно добавить опции, например { pollingInterval: 3000 } для автообновления каждые 3 сек
+
+  const [handleAddToyota] = useAddCarMutation()
 
   let content;
 
@@ -39,6 +41,8 @@ function CarList() {
     <div>
       <h2>Список машин (Vite + RTKQ)</h2>
       {content}
+
+      <button onClick={() => { handleAddToyota({ make: "Toyota", model: "Camry", year: 2023, price: 30000 })}}>ADD TOYOTA</button>
     </div>
   );
 }

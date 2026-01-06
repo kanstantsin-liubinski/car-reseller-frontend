@@ -25,20 +25,17 @@ export const apiSlice = createApi({
        ]
       // Простой вариант: providesTags: ['Car'],
     }),
-    // Здесь можно будет добавить другие эндпоинты (например, для добавления машины)
-    // addCar: builder.mutation({
-    //   query: (newCar) => ({
-    //     url: '/cars',
-    //     method: 'POST',
-    //     body: newCar,
-    //   }),
-    //   // При успешном добавлении, инвалидируем кэш с тегом 'Car',
-    //   // чтобы список машин автоматически обновился.
-    //   invalidatesTags: ['Car'],
-    // }),
+    addCar: builder.mutation({
+      query: (newCar) => ({
+        url: '/cars',
+        method: 'POST',
+        body: newCar,
+      }),
+      invalidatesTags: ['Car'],
+    }),
   }),
 });
 
 // RTK Query автоматически генерирует хуки для каждого эндпоинта
 // Экспортируем хук для использования в компонентах: use[НазваниеЭндпоинта]Query/Mutation
-export const { useGetCarsQuery /*, useAddCarMutation */ } = apiSlice;
+export const { useGetCarsQuery, useAddCarMutation } = apiSlice;
